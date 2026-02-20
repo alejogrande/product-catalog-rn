@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Product } from '../../domain/entities/Product';
-import { fetchProducts } from '../../data/repositories/ProductRepository';
+
+import { getAllProductsUseCase } from '../../domain/useCases/getallProductsUseCase';
 
 export const useProducts = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -11,7 +12,8 @@ export const useProducts = () => {
     const loadProducts = async () => {
       try {
         setLoading(true);
-        const data = await fetchProducts();
+
+        const data = await getAllProductsUseCase();
         setProducts(data);
       } catch (err) {
         setError('Error al cargar los productos');

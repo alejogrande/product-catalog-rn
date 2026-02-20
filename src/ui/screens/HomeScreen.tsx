@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useDispatch } from 'react-redux';
 import { Ionicons } from '@expo/vector-icons';
-import { showNativeToast } from '../../core/native/ToastModule';
+// import { showNativeToast } from '../../core/native/ToastModule';
 
 import { ProductCard } from '../components/ProductCard';
 import { RootStackParamList } from '../navigation/AppNavigator';
@@ -48,7 +48,7 @@ export const HomeScreen = () => {
               dispatch(addItem({ ...item, quantity: 1 }));
 
            
-              showNativeToast("El bridge funciona");
+              // showNativeToast("El bridge funciona");
             }}
             activeOpacity={0.9}
           >

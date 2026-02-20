@@ -6,6 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useDispatch } from 'react-redux';
 import { Ionicons } from '@expo/vector-icons';
+import { showNativeToast } from '../../core/native/ToastModule';
 
 import { ProductCard } from '../components/ProductCard';
 import { RootStackParamList } from '../navigation/AppNavigator';
@@ -40,13 +41,17 @@ export const HomeScreen = () => {
             <ProductCard product={item} />
           </TouchableOpacity>
 
-          {/* Botón en la esquina superior derecha */}
           <TouchableOpacity
             style={styles.cartButton}
-            onPress={() => dispatch(addItem({ ...item, quantity: 1 }))}
+            onPress={() => {
+             
+              dispatch(addItem({ ...item, quantity: 1 }));
+
+           
+              showNativeToast("El bridge funciona");
+            }}
             activeOpacity={0.9}
           >
-            {/* Contenedor horizontal para que los iconos no se encimen */}
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Ionicons name="cart-outline" size={20} color="#685ec0" />
               <Ionicons name="add" size={12} color="#6362bd" style={{ marginLeft: -2, marginTop: -5 }} />
@@ -69,14 +74,14 @@ const styles = StyleSheet.create({
   cartButton: {
     position: 'absolute',
     top: 5,
-    right: 5, 
+    right: 5,
     backgroundColor: '#ffffff',
     width: 32,
     height: 32,
     borderRadius: 16,
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 1, 
+    zIndex: 1,
     elevation: 4,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },

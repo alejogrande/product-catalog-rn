@@ -36,7 +36,7 @@ export const CartScreen = () => {
                             <Text style={styles.price}>${item.price.toFixed(2)}</Text>
                         </View>
 
-                        {/* Control de cantidad */}
+
                         <View style={styles.controls}>
                             <TouchableOpacity onPress={() => dispatch(decrementItem(item.id))}>
                                 <Ionicons name="remove-circle-outline" size={24} color="#FF3B30" />

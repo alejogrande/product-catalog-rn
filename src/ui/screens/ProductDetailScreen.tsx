@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 5,
-    elevation: 5, // Sombra para Android
+    elevation: 5,
   },
   addButtonText: { color: '#fff', fontSize: 18, fontWeight: '700' }
 });
